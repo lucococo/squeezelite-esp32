@@ -27,6 +27,7 @@ Copyright (c) 2017-2021 Sebastien L
 #include "network_wifi.h"
 #include "network_status.h"
 #include "tools.h"
+#include "lucaudio_ap_portal.h"
 
 #define HTTP_STACK_SIZE	(5*1024)
 const char str_na[]="N/A";
@@ -347,6 +348,9 @@ esp_err_t root_get_handler(httpd_req_t *req){
     if(!is_user_authenticated(req)){
     	// todo:  send password entry page and return
     }
+#ifdef CONFIG_LUCAUDIO_AP_PORTAL
+	if(lucaudio_ap_portal_serve(req)) return ESP_OK;
+#endif
 	int idx=-1;
 	if((idx=resource_get_index("index.html"))>=0){
 		const size_t file_size = (resource_map_end[idx] - resource_map_start[idx]);

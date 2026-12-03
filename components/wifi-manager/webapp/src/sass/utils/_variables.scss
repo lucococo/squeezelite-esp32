@@ -1,3 +1,119 @@
 $enable-gradients: false;
 // This is needed below, otherwise colors look washed out
-$table-bg-level: 0; 
+$table-bg-level: 0;
+
+// ---------------------------------------------------------------------------
+// Lucaudio visual identity (Software/Lucaudio_identite_visuelle.txt)
+// Dark theme: Midnight Black background, slightly lighter cards,
+// Signal Cyan for active states / links / primary actions, Titanium Grey
+// for secondary information, Warm White for text.
+// ---------------------------------------------------------------------------
+$lc-black:    #111419;   // Midnight Black
+$lc-surface:  #1A1F26;   // cards / panels
+$lc-surface-2:#20262E;   // headers, hover
+$lc-line:     #2A313B;   // borders
+$lc-cyan:     #42B9D5;   // Signal Cyan
+$lc-white:    #F2F1EC;   // Warm White
+$lc-grey:     #727B88;   // Titanium Grey
+$lc-red:      #E0796B;
+$lc-amber:    #E3B45C;
+$lc-green:    #5CC49A;
+
+$primary:   $lc-cyan;
+$secondary: $lc-grey;
+$info:      $lc-cyan;
+$success:   $lc-green;
+$warning:   $lc-amber;
+$danger:    $lc-red;
+$light:     $lc-white;
+$dark:      $lc-surface;
+
+$body-bg:    $lc-black;
+$body-color: $lc-white;
+$text-muted: $lc-grey;
+$border-color: $lc-line;
+
+$link-color: $lc-cyan;
+$link-hover-color: lighten($lc-cyan, 12%);
+$link-decoration: none;
+
+$font-family-sans-serif: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: Manrope, Inter, "Segoe UI", Roboto, Arial, sans-serif;
+$headings-font-weight: 600;
+
+$border-radius: .6rem;
+$border-radius-sm: .45rem;
+$border-radius-lg: .8rem;
+
+$component-active-bg: $lc-cyan;
+$component-active-color: $lc-black;
+
+$card-bg: $lc-surface;
+$card-border-color: $lc-line;
+$card-cap-bg: $lc-surface-2;
+$card-color: $lc-white;
+
+$input-bg: $lc-black;
+$input-color: $lc-white;
+$input-border-color: $lc-line;
+$input-focus-bg: $lc-black;
+$input-focus-color: $lc-white;
+$input-focus-border-color: $lc-cyan;
+$input-placeholder-color: $lc-grey;
+$input-disabled-bg: $lc-surface-2;
+$input-group-addon-bg: $lc-surface-2;
+$input-group-addon-color: $lc-grey;
+$form-select-indicator-color: $lc-grey;
+$form-check-input-bg: $lc-black;
+$form-check-input-border: 1px solid $lc-grey;
+$form-switch-color: $lc-grey;
+
+$btn-font-weight: 600;
+
+$table-color: $lc-white;
+$table-bg: transparent;
+$table-border-color: $lc-line;
+$table-striped-bg: rgba($lc-white, .03);
+$table-hover-bg: rgba($lc-cyan, .08);
+$table-hover-color: $lc-white;
+$table-dark-bg: $lc-surface;
+$table-dark-border-color: $lc-line;
+
+$modal-content-bg: $lc-surface;
+$modal-content-border-color: $lc-line;
+$modal-header-border-color: $lc-line;
+$modal-footer-border-color: $lc-line;
+$modal-backdrop-opacity: .7;
+
+$dropdown-bg: $lc-surface;
+$dropdown-border-color: $lc-line;
+$dropdown-link-color: $lc-white;
+$dropdown-link-hover-bg: $lc-surface-2;
+$dropdown-link-hover-color: $lc-white;
+$dropdown-divider-bg: $lc-line;
+
+$navbar-dark-color: rgba($lc-white, .65);
+$navbar-dark-hover-color: $lc-white;
+$navbar-dark-active-color: $lc-cyan;
+
+$list-group-bg: $lc-surface;
+$list-group-border-color: $lc-line;
+$list-group-color: $lc-white;
+
+$progress-bg: $lc-black;
+$progress-bar-bg: $lc-cyan;
+
+$toast-background-color: $lc-surface;
+$toast-header-background-color: $lc-surface-2;
+$toast-header-color: $lc-white;
+$tooltip-bg: $lc-surface-2;
+$tooltip-color: $lc-white;
+$popover-bg: $lc-surface;
+$popover-header-bg: $lc-surface-2;
+
+$badge-font-weight: 600;
+$btn-close-color: $lc-white;
+// dark alerts: darkened background, lightened text
+$alert-bg-scale: 75%;
+$alert-border-scale: 55%;
+$alert-color-scale: -55%;

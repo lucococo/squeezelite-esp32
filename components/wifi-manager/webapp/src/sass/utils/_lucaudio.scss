@@ -1,0 +1,146 @@
+// Lucaudio skin: rules that Bootstrap variables cannot express.
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+// Top bar: Midnight Black with a thin line instead of the thick coloured band
+#mainnav {
+  background: rgba($lc-black, .92) !important;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid $lc-line !important;
+  padding: .55rem 1rem;
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-right: 1.5rem;
+    color: $lc-white;
+  }
+  .lc-wordmark {
+    font: 600 1.05rem/1 $headings-font-family;
+    letter-spacing: .2em;
+  }
+  .lc-wordmark::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: $lc-cyan;
+    vertical-align: middle;
+  }
+  #navtitle {
+    color: $lc-grey;
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .nav-link {
+    font-size: .92rem;
+    padding: .45rem .8rem;
+    border-radius: $border-radius-sm;
+  }
+  .nav-link.active {
+    color: $lc-cyan;
+    background: rgba($lc-cyan, .08);
+  }
+  .info .material-icons,
+  .info .fab {
+    color: $lc-grey;
+    font-size: 1.25rem;
+    margin-left: .35rem;
+  }
+}
+
+main#content {
+  max-width: 1100px;
+  width: 100%;
+  margin: 1.25rem auto 0;
+  padding: 0 .75rem;
+}
+
+.card {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+}
+.card-header {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  letter-spacing: .02em;
+  border-bottom: 1px solid $lc-line;
+}
+
+// tables were forced to "table-dark" in the markup
+.table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(242, 241, 236, .03);
+  --bs-table-hover-bg: rgba(66, 185, 213, .08);
+  --bs-table-border-color: #{$lc-line};
+  color: $lc-white;
+}
+.table > :not(caption) > * > * {
+  border-bottom-color: $lc-line;
+}
+.table-success,
+tr.table-success > * {
+  --bs-table-bg: rgba(66, 185, 213, .14);
+  --bs-table-accent-bg: transparent;
+  color: $lc-white;
+}
+
+// cyan is for primary actions only: keep "info"/"success" buttons discreet
+.btn-info,
+.btn-success {
+  background: transparent;
+  color: $lc-cyan;
+  border-color: rgba($lc-cyan, .55);
+  &:hover, &:focus {
+    background: rgba($lc-cyan, .12);
+    color: $lc-white;
+    border-color: $lc-cyan;
+  }
+}
+.btn-primary {
+  color: $lc-black;
+}
+
+.form-control,
+.form-select {
+  &:focus {
+    box-shadow: 0 0 0 .2rem rgba($lc-cyan, .2);
+  }
+}
+
+// Footer: same treatment as the top bar
+footer .fixed-bottom {
+  background: rgba($lc-black, .95) !important;
+  border-top: 1px solid $lc-line !important;
+  color: $lc-grey;
+  font-size: .8rem;
+  padding: .6rem 1rem !important;
+  strong {
+    color: $lc-white;
+    font-weight: 600;
+  }
+  button {
+    border: 0;
+    border-radius: $border-radius-sm;
+    padding: .2rem .7rem;
+  }
+}
+
+// Expert mode: technical tabs hidden unless enabled in "About"
+body:not(.expert) .expert-only {
+  display: none !important;
+}
+
+.lc-about {
+  color: $lc-grey;
+  .lc-tagline {
+    color: $lc-white;
+    font-family: $headings-font-family;
+  }
+}

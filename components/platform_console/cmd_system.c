@@ -56,6 +56,11 @@ EXT_RAM_ATTR static struct {
     struct arg_end *end;
 } set_services_args;
 static const char * TAG = "cmd_system";
+#ifdef CONFIG_DEFAULT_HOST_NAME
+#define DEFAULT_DEVICE_NAME CONFIG_DEFAULT_HOST_NAME
+#else
+#define DEFAULT_DEVICE_NAME "Squeezelite"
+#endif
 
 //static void register_setbtsource();
 static void register_free();
@@ -340,7 +345,7 @@ static int heap_size(int argc, char **argv)
     return 0;
 }
 cJSON * setdevicename_cb(){
-	char * default_host_name = config_alloc_get_str("host_name",NULL,"Squeezelite");
+	char * default_host_name = config_alloc_get_str("host_name",NULL,DEFAULT_DEVICE_NAME);
 	cJSON * values = cJSON_CreateObject();
 	cJSON_AddStringToObject(values,"name",default_host_name);
 	free(default_host_name);
@@ -526,7 +531,7 @@ static void register_dump_heap()
 
 static void register_setdevicename()
 {
-	char * default_host_name = config_alloc_get_str("host_name",NULL,"Squeezelite");
+	char * default_host_name = config_alloc_get_str("host_name",NULL,DEFAULT_DEVICE_NAME);
 	name_args.name = arg_str0("n", "name", default_host_name, "New Name");
 	name_args.end = arg_end(8);
 	const esp_console_cmd_t set_name= {

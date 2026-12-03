@@ -12,3 +12,8 @@ idf_component_register( SRC_DIRS . webapp UML-State-Machine-in-C/src
 )
 
 include(webapp/webapp.cmake)
+
+# Lucaudio: lightweight setup page for soft AP clients (see lucaudio_ap_portal.c)
+if(CONFIG_LUCAUDIO_AP_PORTAL)
+    target_add_binary_data(${COMPONENT_LIB} lucaudio/ap_setup.html BINARY)
+endif()

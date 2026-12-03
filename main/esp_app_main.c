@@ -57,7 +57,11 @@ const int CONNECTED_BIT = BIT0;
 #define JOIN_TIMEOUT_MS (10000)
 #define LOCAL_MAC_SIZE 20
 static const char TAG[] = "esp_app_main";
+#ifdef CONFIG_DEFAULT_HOST_NAME
+#define DEFAULT_HOST_NAME CONFIG_DEFAULT_HOST_NAME
+#else
 #define DEFAULT_HOST_NAME "squeezelite"
+#endif
 char * fwurl = NULL;
 RTC_NOINIT_ATTR uint32_t RebootCounter ;
 RTC_NOINIT_ATTR uint32_t RecoveryRebootCounter ;
@@ -249,11 +253,14 @@ void register_single_default_num_val(const DefaultNumVal *entry) {
     register_default_string_val(entry->key, number_buffer);
 }
 char * alloc_get_string_with_mac(const char * val) {
-    uint8_t mac[6];
     char macStr[LOCAL_MAC_SIZE + 1];
     char* fullvalue = NULL;
+    macStr[0] = '\0';
+#if !defined(CONFIG_DEFAULT_HOST_NAME) || defined(CONFIG_NAMES_WITH_MAC_SUFFIX)
+    uint8_t mac[6];
     esp_read_mac((uint8_t*)&mac, ESP_MAC_WIFI_STA);
     snprintf(macStr, LOCAL_MAC_SIZE - 1, "-%x%x%x", mac[3], mac[4], mac[5]);
+#endif
 	fullvalue = malloc_init_external(strlen(val)+sizeof(macStr)+1);
 	if(fullvalue){
 		strcpy(fullvalue, val);
@@ -399,7 +406,7 @@ void app_main()
 	services_init();
 	MEMTRACE_PRINT_DELTA();
 	ESP_LOGI(TAG,"Initializing display");
-	display_init("SqueezeESP32");
+	display_init("Lucaudio");
 	MEMTRACE_PRINT_DELTA();
 	char *target = config_alloc_get_str("target", CONFIG_TARGET, NULL);
 	if (target) {

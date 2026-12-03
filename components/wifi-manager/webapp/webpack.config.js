@@ -180,7 +180,7 @@ module.exports = (env, options) => (
       },
       plugins: [
         new HtmlWebpackPlugin({
-          title: 'SqueezeESP32',
+          title: 'Lucaudio',
           template: './src/index.ejs',
           filename: 'index.html',
           inject: 'body',
@@ -199,7 +199,7 @@ module.exports = (env, options) => (
             removeStyleLinkTypeAttributese : true,
             useShortDoctype                : true
           },
-          favicon: "./src/assets/images/favicon-32x32.png",
+          // Lucaudio: favicon is an inline SVG in index.ejs
           excludeChunks: ['test'],
       }),
       // new CompressionPlugin({

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111419">
+<title>Lucaudio · Configuration</title>
+<style>
+:root{--bg:#111419;--card:#1A1F26;--line:#262C35;--cyan:#42B9D5;--white:#F2F1EC;--grey:#727B88;--err:#E0796B;
+--title:Manrope,Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--white);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;flex:1}
+header{text-align:center;margin-bottom:28px}
+header svg{display:block;margin:0 auto}
+.brand{font:600 22px/1 var(--title);letter-spacing:.2em;margin-top:14px}
+.brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-left:4px;vertical-align:middle}
+.model{color:var(--grey);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{font:600 17px/1.3 var(--title);margin-bottom:4px}
+.sub{color:var(--grey);font-size:13px;margin-bottom:16px}
+.row{display:flex;align-items:center;justify-content:space-between}
+ul{list-style:none}
+li{border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.net{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:13px 2px;cursor:pointer}
+.net .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.net[aria-expanded=true] .n{color:var(--cyan)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.bars b{width:3px;background:var(--line);border-radius:1px}
+.bars b.on{background:var(--white)}
+.lock{width:12px;height:12px;color:var(--grey)}
+form{padding:0 2px 16px;display:none}
+li.open form,form.show{display:block}
+label{display:block;color:var(--grey);font-size:12px;margin:4px 0 6px}
+input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--white);font:inherit;padding:12px 14px;outline:0}
+input:focus{border-color:var(--cyan)}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute;right:6px;top:6px;bottom:6px;background:none;border:0;color:var(--grey);font:12px var(--ui);padding:0 10px;cursor:pointer}
+.btn{display:block;width:100%;margin-top:12px;background:var(--cyan);color:var(--bg);border:0;border-radius:10px;font:600 15px var(--ui);padding:13px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:none;color:var(--white);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--cyan);font:inherit;font-size:13px;cursor:pointer;padding:4px 0}
+.muted{color:var(--grey);font-size:13px}
+.msg{font-size:13px;margin-top:10px}
+.msg.err{color:var(--err)}
+.empty{color:var(--grey);font-size:13px;padding:14px 2px}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:r .8s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes r{to{transform:rotate(360deg)}}
+.state{text-align:center;padding:12px 0 4px}
+.dot{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.dot.ok{border-color:var(--cyan);box-shadow:0 0 24px rgba(66,185,213,.25)}
+.dot svg{width:24px;height:24px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;font-size:13px;margin:18px 0 4px;padding:14px;border-radius:10px;background:var(--bg)}
+dt{color:var(--grey)}
+dd{text-align:right;word-break:break-all}
+.hint{color:var(--grey);font-size:12px;margin-top:14px;text-align:center}
+[hidden]{display:none!important}
+footer{width:100%;max-width:420px;margin-top:24px;display:flex;justify-content:space-between;color:var(--grey);font-size:12px}
+footer a{color:var(--grey)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="58" height="48" viewBox="0 0 150 125" aria-hidden="true">
+<path d="M18 10H34V77H79V93H18Z" fill="#F2F1EC"/>
+<path d="M42 10H78C111 10 132 32 132 61C132 91 111 113 78 113H63L77 97H78C101 97 116 82 116 61C116 40 101 26 78 26H42Z" fill="#42B9D5"/>
+<path d="M64 42H78C89 42 97 50 97 61C97 72 89 80 78 80H64L77 66H78C81 66 83 64 83 61C83 58 81 56 78 56H64Z" fill="#F2F1EC"/>
+</svg>
+<div class="brand">LUCAUDIO<i></i></div>
+<div class="model">Node · Synchronized audio player</div>
+</header>
+
+<section class="card" id="v-scan">
+<div class="row"><h1>Connexion au Wi‑Fi</h1><button class="link" id="refresh" type="button">Actualiser</button></div>
+<p class="sub">Choisissez le réseau de votre domicile.</p>
+<ul id="list"><li class="empty"><span class="spin"></span>&nbsp; Recherche des réseaux…</li></ul>
+<button class="link" id="other" type="button">+ Autre réseau…</button>
+<form id="f-other" autocomplete="off">
+<label for="o-ssid">Nom du réseau (SSID)</label>
+<input id="o-ssid" required maxlength="32" autocapitalize="none" spellcheck="false">
+<label for="o-pwd">Mot de passe</label>
+<div class="pw"><input id="o-pwd" type="password" maxlength="64"><button type="button" class="eye">Afficher</button></div>
+<button class="btn" type="submit">Se connecter</button>
+</form>
+</section>
+
+<section class="card" id="v-wait" hidden>
+<div class="state">
+<div class="dot"><span class="spin"></span></div>
+<h1>Connexion en cours…</h1>
+<p class="muted">Lucaudio rejoint <strong id="w-ssid"></strong>.<br>Cela peut prendre une vingtaine de secondes.</p>
+</div>
+</section>
+
+<section class="card" id="v-ok" hidden>
+<div class="state">
+<div class="dot ok"><svg viewBox="0 0 24 24" fill="none" stroke="#42B9D5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Lucaudio est connecté</h1>
+<p class="muted">Sound, perfectly connected.</p>
+</div>
+<dl><dt>Réseau</dt><dd id="k-ssid"></dd><dt>Adresse IP</dt><dd id="k-ip"></dd><dt>Nom</dt><dd id="k-host"></dd></dl>
+<a class="btn" id="open" href="#">Ouvrir Lucaudio</a>
+<button class="btn ghost" id="change" type="button">Changer de réseau</button>
+<p class="hint">Reconnectez votre téléphone à votre Wi‑Fi habituel, puis ouvrez l’adresse ci‑dessus.<br>Le réseau « Lucaudio » va se fermer automatiquement.</p>
+</section>
+</main>
+<footer><span id="ver"></span><a href="/?full=1">Paramètres avancés</a></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var target=null,pollT=null,deadline=0;
+
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function api(path,body){
+  var o={cache:'no-store'};
+  if(body){o.method='POST';o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(body)}
+  return fetch(path,o).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(t){return t?JSON.parse(t):{}});
+}
+function show(v){['v-scan','v-wait','v-ok'].forEach(function(id){$(id).hidden=id!==v})}
+
+function bars(rssi){
+  var n=rssi>=-55?4:rssi>=-65?3:rssi>=-75?2:1,s='<span class="bars" aria-label="Signal '+n+'/4">';
+  for(var i=1;i<=4;i++)s+='<b class="'+(i<=n?'on':'')+'" style="height:'+(3+i*2.75)+'px"></b>';
+  return s+'</span>';
+}
+var LOCK='<svg class="lock" viewBox="0 0 12 12" aria-label="Protégé"><rect x="2" y="5.5" width="8" height="5.5" rx="1" fill="currentColor"/><path d="M3.8 5.5V4a2.2 2.2 0 0 1 4.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+function render(aps){
+  var best={};
+  aps.forEach(function(a){if(a.ssid&&(!best[a.ssid]||best[a.ssid].rssi<a.rssi))best[a.ssid]=a});
+  var l=Object.keys(best).map(function(k){return best[k]}).sort(function(a,b){return b.rssi-a.rssi});
+  var ul=$('list');ul.innerHTML='';
+  if(!l.length){ul.innerHTML='<li class="empty">Aucun réseau trouvé. Appuyez sur Actualiser.</li>';return}
+  l.forEach(function(a){
+    var li=document.createElement('li'),open=a.auth===0;
+    li.innerHTML='<button type="button" class="net" aria-expanded="false"><span class="n"></span>'+(open?'':LOCK)+bars(a.rssi)+'</button>'+
+      '<form autocomplete="off">'+(open?'<p class="muted">Réseau ouvert, aucun mot de passe.</p>':
+      '<label>Mot de passe</label><div class="pw"><input type="password" maxlength="64" required><button type="button" class="eye">Afficher</button></div>')+
+      '<button class="btn" type="submit">Se connecter</button></form>';
+    li.querySelector('.n').textContent=a.ssid;
+    li.querySelector('.net').onclick=function(){
+      var was=li.classList.contains('open');
+      [].forEach.call(ul.children,function(x){x.classList.remove('open');var b=x.querySelector('.net');if(b)b.setAttribute('aria-expanded','false')});
+      $('f-other').classList.remove('show');
+      if(!was){li.classList.add('open');this.setAttribute('aria-expanded','true');var p=li.querySelector('input');if(p)p.focus()}
+    };
+    li.querySelector('form').onsubmit=function(e){e.preventDefault();var p=li.querySelector('input');connect(a.ssid,p?p.value:'')};
+    ul.appendChild(li);
+  });
+}
+
+function scan(){
+  $('list').innerHTML='<li class="empty"><span class="spin"></span>&nbsp; Recherche des réseaux…</li>';
+  return api('/scan.json').catch(function(){}).then(function(){return wait(2500)})
+    .then(function(){return api('/ap.json')}).then(function(d){render(Array.isArray(d)?d:[])})
+    .catch(function(){$('list').innerHTML='<li class="empty">Impossible de lister les réseaux. Réessayez.</li>'});
+}
+
+function connect(ssid,pwd){
+  target=ssid;$('w-ssid').textContent=ssid;show('v-wait');
+  deadline=Date.now()+35000;
+  api('/connect.json',{timestamp:Date.now(),ssid:ssid,pwd:pwd}).catch(function(){}).then(function(){poll()});
+}
+function fail(t){
+  show('v-scan');var m=document.querySelector('#v-scan .msg');
+  if(!m){m=document.createElement('p');m.className='msg err';$('list').parentNode.insertBefore(m,$('list'))}
+  m.textContent=t;
+}
+function poll(){
+  clearTimeout(pollT);
+  api('/status.json').then(function(s){
+    if(s.urc===0&&s.ip&&s.ip!=='0.0.0.0'&&(!target||s.ssid===target))return done(s);
+    if(target&&s.urc===1&&s.ssid===target)return fail('Connexion à « '+target+' » impossible. Vérifiez le mot de passe.');
+    next();
+  }).catch(next);
+  function next(){
+    if(Date.now()>deadline)return fail('Délai dépassé. Vérifiez le mot de passe et la portée du réseau.');
+    pollT=setTimeout(poll,1500);
+  }
+}
+function done(s){
+  target=null;show('v-ok');
+  $('k-ssid').textContent=s.ssid||'—';$('k-ip').textContent=s.ip;
+  var h=(s.host_name||'Lucaudio');$('k-host').textContent=h+'.local';
+  $('open').href='http://'+s.ip+'/';
+}
+
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('eye')){var i=e.target.previousElementSibling,v=i.type==='password';i.type=v?'text':'password';e.target.textContent=v?'Masquer':'Afficher'}
+});
+$('refresh').onclick=scan;
+$('other').onclick=function(){var f=$('f-other');f.classList.toggle('show');if(f.classList.contains('show'))$('o-ssid').focus()};
+$('f-other').onsubmit=function(e){e.preventDefault();connect($('o-ssid').value.trim(),$('o-pwd').value)};
+$('change').onclick=function(){show('v-scan');scan()};
+
+api('/status.json').then(function(s){
+  if(s.version)$('ver').textContent=(s.project_name||'Lucaudio')+' '+s.version;
+  if(s.urc===0&&s.ssid&&s.ip&&s.ip!=='0.0.0.0'){done(s);return}
+  scan();
+}).catch(scan);
+
+})();
+</script>
+</body>
+</html>

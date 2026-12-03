@@ -49,8 +49,13 @@ static EXT_RAM_ATTR struct {
 /* Prompt to be printed before each line.
  * This can be customized, made dynamic, etc.
  */
+#ifdef CONFIG_DEFAULT_HOST_NAME
+const char* prompt = LOG_COLOR_I CONFIG_DEFAULT_HOST_NAME "> " LOG_RESET_COLOR;
+const char* recovery_prompt = LOG_COLOR_E "recovery-" CONFIG_DEFAULT_HOST_NAME "> " LOG_RESET_COLOR;
+#else
 const char* prompt = LOG_COLOR_I "squeezelite-esp32> " LOG_RESET_COLOR;
 const char* recovery_prompt = LOG_COLOR_E "recovery-squeezelite-esp32> " LOG_RESET_COLOR;
+#endif
 
 /* Console command history can be stored to and loaded from a file.
  * The easiest way to do this is to use FATFS filesystem on top of

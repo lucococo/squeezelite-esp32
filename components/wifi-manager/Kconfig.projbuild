@@ -13,6 +13,13 @@ menu "Network Manager Configuration"
             help
             Defines when a connection is lost/attempt to connect is made, how many retries should be made before giving up.
             
+        config LUCAUDIO_AP_PORTAL
+            bool "Serve the lightweight Lucaudio Wi-Fi setup page on the Access Point"
+            default n
+            help
+            Clients connected to the soft AP get a small setup page at / instead of the full web UI.
+            The full UI stays reachable at /?full=1.
+
         config DEFAULT_AP_SSID
             string "Access Point SSID"
             default "esp32"

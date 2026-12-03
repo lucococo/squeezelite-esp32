@@ -26,6 +26,19 @@ menu "Squeezelite-ESP32"
 			help
 				Set logging level info|debug|sdebug
 	endmenu
+	menu "Device naming"
+		config DEFAULT_HOST_NAME
+			string "Default device name"
+			default "squeezelite"
+			help
+				Default host name, also used as squeezelite player name (-n) and Spotify device name.
+		config NAMES_WITH_MAC_SUFFIX
+			bool "Append MAC suffix to default names"
+			default y
+			help
+				When enabled, default names (host, AP SSID, BT, AirPlay, player) get a -xxxxxx suffix
+				derived from the MAC address. Disable for a single device with fixed names.
+	endmenu
 	config AMP_LOCKED
 		bool
 	config JACK_LOCKED
@@ -91,6 +104,7 @@ menu "Squeezelite-ESP32"
 			default "SqueezeAMP" if SQUEEZEAMP
 			default "Squeezelite-TWATCH" if TWATCH2020
 			default "Muse" if MUSE
+			default DEFAULT_HOST_NAME if DEFAULT_HOST_NAME != "squeezelite"
 			default "Squeezelite-ESP32"
 		config FW_PLATFORM_NAME
 			string

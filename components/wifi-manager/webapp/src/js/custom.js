@@ -51,6 +51,16 @@ function get_control_option_value(obj) {
 
   return { opt, val };
 }
+function applyExpertMode(on) {
+  Cookies.set('expert-mode', on ? 'Y' : 'N');
+  Cookies.set('show-nvs', on ? 'Y' : 'N');
+  $('body').toggleClass('expert', on);
+  $('input#expert-mode').prop('checked', on);
+  $('input#show-commands').prop('checked', on);
+  LastCommandsState = on ? 1 : 0;
+  $('a[href^="#tab-commands"]').toggle(on);
+  handleNVSVisible();
+}
 function handleNVSVisible() {
   let nvs_previous_checked = isEnabled(Cookies.get("show-nvs"));
   $('input#show-nvs')[0].checked = nvs_previous_checked;
@@ -1139,6 +1149,11 @@ $(document).ready(function () {
 
   $('input#show-commands')[0].checked = LastCommandsState === 1;
   $('a[href^="#tab-commands"]').hide();
+  // Lucaudio: one 'Expert mode' switch drives the Hardware, NVS Editor and Console tabs
+  applyExpertMode(isEnabled(Cookies.get('expert-mode')));
+  $('input#expert-mode').on('change', function () {
+    applyExpertMode(this.checked);
+  });
   $('#load-nvs').on('click', function () {
     $('#nvsfilename').trigger('click');
   });
@@ -1932,7 +1947,7 @@ function checkStatus() {
     if (board_model === '') board_model = 'Squeezelite-ESP32';
     if (data.version && data.version !== '') {
       versionName = data.version;
-      $("#navtitle").html(`${board_model}${recovery ? '<br>[recovery]' : ''}`);
+      $("#navtitle").html(recovery ? 'Recovery mode' : 'Node');
       $('span#foot-fw').html(`fw: <strong>${versionName}</strong>, mode: <strong>${recovery ? "Recovery" : project_name}</strong>`);
     } else {
       $('span#flash-status').html('');

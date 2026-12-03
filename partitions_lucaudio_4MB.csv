@@ -1,0 +1,9 @@
+# Lucaudio - TEMPORARY layout for N4R8 (4 MB flash) prototype boards.
+# No spare room at all: recovery and squeezelite fill the flash. Use the 16 MB layout for new boards.
+# Name,   Type, SubType, Offset,   Size, Flags
+nvs,      data, nvs,     0x9000,   0x4000,
+otadata,  data, ota,     0xD000,   0x2000,
+phy_init, data, phy,     0xF000,   0x1000,
+recovery, app,  factory, 0x10000,  0x150000,
+ota_0,    app,  ota_0,   0x160000, 0x290000,
+settings, data, nvs,     0x3F0000, 0x10000,

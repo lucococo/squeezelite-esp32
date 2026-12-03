@@ -8,12 +8,14 @@
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 	<link href="https://netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
 	<title></title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 125'><rect width='150' height='125' rx='24' fill='%23111419'/><path d='M18 10H34V77H79V93H18Z' fill='%23F2F1EC'/><path d='M42 10H78C111 10 132 32 132 61C132 91 111 113 78 113H63L77 97H78C101 97 116 82 116 61C116 40 101 26 78 26H42Z' fill='%2342B9D5'/><path d='M64 42H78C89 42 97 50 97 61C97 72 89 80 78 80H64L77 66H78C81 66 83 64 83 61C83 58 81 56 78 56H64Z' fill='%23F2F1EC'/></svg>">
+	<meta name="theme-color" content="#111419">
 
 </head>
 
 <body class="d-flex flex-column">
-	<header class="navbar navbar-expand-sm navbar-dark  bg-primary sticky-top border-bottom border-dark" id="mainnav">
-		<a class="navbar-brand" id="navtitle" href="#"></a>
+	<header class="navbar navbar-expand-md navbar-dark sticky-top" id="mainnav">
+		<a class="navbar-brand" href="#"><svg width="30" height="25" viewBox="0 0 150 125" aria-hidden="true"><path d="M18 10H34V77H79V93H18Z" fill="#F2F1EC"/><path d="M42 10H78C111 10 132 32 132 61C132 91 111 113 78 113H63L77 97H78C101 97 116 82 116 61C116 40 101 26 78 26H42Z" fill="#42B9D5"/><path d="M64 42H78C89 42 97 50 97 61C97 72 89 80 78 80H64L77 66H78C81 66 83 64 83 61C83 58 81 56 78 56H64Z" fill="#F2F1EC"/></svg><span><span class="lc-wordmark">LUCAUDIO</span><br><span id="navtitle"></span></span></a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
 			aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>
@@ -21,7 +23,7 @@
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
 			<ul class="nav navbar-nav mr-auto" role="tablist">
 				<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" aria-controls="profile" role="tab"
-						href="#tab-wifi">WiFi</a></li>
+						href="#tab-wifi">Network</a></li>
 				<li class="nav-item omsg"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
 						href="#tab-syslog">Status<span class="badge badge-pill badge-success" id="msgcnt"></span></a>
 				</li>
@@ -29,17 +31,16 @@
 						href="#tab-cfg-audio">Audio</a></li>
 				<li class="nav-item orec"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
 						href="#tab-cfg-syst">System</a></li>
-				<li class="nav-item orec"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
+				<li class="nav-item orec expert-only"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
 						href="#tab-cfg-hw">Hardware</a></li>
 				<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
 						href="#tab-cfg-fw">Updates</a></li>
-				<div class="dropdown-divider"></div>
-				<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
+				<li class="nav-item expert-only"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
 						href="#tab-nvs">NVS Editor</a></li>
+				<li class="nav-item expert-only"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
+						href="#tab-commands">Console</a></li>
 				<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
-						href="#tab-commands">Advanced</a></li>
-				<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" aria-controls="profile" role="tab"
-						href="#tab-credits">Credits</a></li>
+						href="#tab-credits">About</a></li>
 			</ul>
 
 		</div>
@@ -527,6 +528,23 @@
 			</div>
 			<!-- syslog -->
 			<div class="tab-pane fade " id="tab-credits">
+				<div class="card mb-3">
+					<div class="card-header">Lucaudio Node</div>
+					<div class="card-body lc-about">
+						<p class="lc-tagline mb-1">Sound, perfectly connected.</p>
+						<p class="mb-0">Synchronized audio player for the Lucaudio multiroom system. Firmware based on squeezelite-esp32.</p>
+					</div>
+				</div>
+				<div class="card mb-3">
+					<div class="card-header">Expert mode</div>
+					<div class="card-body">
+						<div class="form-check form-switch">
+							<input class="form-check-input" type="checkbox" role="switch" id="expert-mode">
+							<label class="form-check-label" for="expert-mode">Show Hardware, NVS Editor and Console tabs</label>
+						</div>
+						<p class="text-muted small mb-0 mt-2">These settings are preconfigured for the Lucaudio board. Wrong values can make the player unusable.</p>
+					</div>
+				</div>
 				<div class="card  mb-3">
 					<div class="card-header">Credits</div>
 					<div class="card-body">
@@ -554,7 +572,7 @@
 						</ul>
 					</div>
 				</div>
-				<div class="card  mb-3">
+				<div class="card  mb-3 d-none">
 					<div class="card-header">Extras/Overrides</div>
 					<div class="card-body">
 						<fieldset>
@@ -577,7 +595,7 @@
 		</div>
 	</main>
 	<footer>
-		<div class="fixed-bottom d-flex justify-content-between  border-top border-dark p-3 bg-primary">
+		<div class="fixed-bottom d-flex justify-content-between">
 			<span class="text-center" id="foot-fw"></span><button class="btn-warning ota_element " id="reboot_nav"
 				type="submit" style="display: none;">Reboot</button>
 			<button class="btn-warning recovery_element" id="reboot_ota_nav" type="submit" style="display: none;">Exit
