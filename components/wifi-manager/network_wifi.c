@@ -1051,6 +1051,7 @@ esp_err_t wifi_scan_done() {
         ESP_LOGE(TAG, "Failed to retrieve scan results count. Error %s", esp_err_to_name(err));
         return err;
     }
+    ESP_LOGI(TAG, "Wifi scan done: %u access point(s) found", ap_num);
     FREE_AND_NULL(accessp_records);
     if (ap_num > 0) {
         accessp_records = (wifi_ap_record_t*)malloc_init_external(sizeof(wifi_ap_record_t) * ap_num);
@@ -1063,6 +1064,7 @@ esp_err_t wifi_scan_done() {
         if (network_status_lock_json_buffer(pdMS_TO_TICKS(1000))) {
             /* Will remove the duplicate SSIDs from the list and update ap_num */
             network_wifi_filter_unique(accessp_records, &ap_num);
+            for (int i = 0; i < ap_num; i++) ESP_LOGI(TAG, "  AP %s ch %u rssi %d", ap_ssid_string(&accessp_records[i]), accessp_records[i].primary, accessp_records[i].rssi);
             network_wifi_set_found_ap();
             network_wifi_generate_access_points_json(&accessp_cjson);
             network_status_unlock_json_buffer();

@@ -418,9 +418,18 @@ void app_main()
 
 	if(is_recovery_running) {
 		if (display) {
+			// Lucaudio: "Lucaudio" / "CONFIGURATION WIFI" on two centered lines (fits 128x32)
+			const struct GDS_FontDef *title_font = &Font_line_1, *sub_font = &Font_droid_sans_fallback_11x13;
+			const char *title = "Lucaudio", *sub = "CONFIGURATION WIFI";
+			int w = GDS_GetWidth(display), gap = 3;
+			int y = (GDS_GetHeight(display) - title_font->Height - gap - sub_font->Height) / 2;
+			if (y < 0) y = 0;
 			GDS_ClearExt(display, true);
-			GDS_SetFont(display, &Font_line_2 );
-			GDS_TextPos(display, GDS_FONT_DEFAULT, GDS_TEXT_CENTERED, GDS_TEXT_CLEAR | GDS_TEXT_UPDATE, "RECOVERY");
+			GDS_SetFont(display, title_font);
+			GDS_FontDrawString(display, (w - GDS_FontMeasureString(display, title)) / 2, y, title, GDS_COLOR_WHITE);
+			GDS_SetFont(display, sub_font);
+			GDS_FontDrawString(display, (w - GDS_FontMeasureString(display, sub)) / 2, y + title_font->Height + gap, sub, GDS_COLOR_WHITE);
+			GDS_Update(display);
 		}
 		if(led_display) {
 			led_vu_color_yellow(LED_VU_BRIGHT);
