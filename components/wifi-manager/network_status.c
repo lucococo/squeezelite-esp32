@@ -259,6 +259,11 @@ cJSON* network_status_get_basic_info(cJSON** old) {
         *old = network_update_cjson_string(old, "platform_name", CONFIG_FW_PLATFORM_NAME);
 #endif
         *old = network_update_cjson_string(old, "version", desc->version);
+        char* host_name = (char*)config_alloc_get(NVS_TYPE_STR, "host_name");
+        if (host_name) {
+            *old = network_update_cjson_string(old, "host_name", host_name);
+            free(host_name);
+        }
         if (release_url != NULL)
             *old = network_update_cjson_string(old, "release_url", release_url);
         *old = network_update_cjson_number(old, "recovery", is_recovery_running ? 1 : 0);

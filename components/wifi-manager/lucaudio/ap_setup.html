@@ -113,7 +113,7 @@ footer a{color:var(--grey)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var target=null,pollT=null,deadline=0;
+var target=null,pollT=null,deadline=0,base='';
 
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function api(path,body){
@@ -121,6 +121,7 @@ function api(path,body){
   if(body){o.method='POST';o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(body)}
   return fetch(path,o).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(t){return t?JSON.parse(t):{}});
 }
+function key(s){return s?[s.urc,s.ssid,s.ip].join('|'):''}
 function show(v){['v-scan','v-wait','v-ok'].forEach(function(id){$(id).hidden=id!==v})}
 
 function bars(rssi){
@@ -164,7 +165,10 @@ function scan(){
 function connect(ssid,pwd){
   target=ssid;$('w-ssid').textContent=ssid;show('v-wait');
   deadline=Date.now()+35000;
-  api('/connect.json',{timestamp:Date.now(),ssid:ssid,pwd:pwd}).catch(function(){}).then(function(){poll()});
+  /* remember the status before connecting: a failure code only counts once the status has changed */
+  api('/status.json').then(function(s){base=key(s)},function(){base=''})
+    .then(function(){return api('/connect.json',{timestamp:Date.now(),ssid:ssid,pwd:pwd})})
+    .catch(function(){}).then(function(){poll()});
 }
 function fail(t){
   show('v-scan');var m=document.querySelector('#v-scan .msg');
@@ -175,7 +179,8 @@ function poll(){
   clearTimeout(pollT);
   api('/status.json').then(function(s){
     if(s.urc===0&&s.ip&&s.ip!=='0.0.0.0'&&(!target||s.ssid===target))return done(s);
-    if(target&&s.urc===1&&s.ssid===target)return fail('Connexion à « '+target+' » impossible. Vérifiez le mot de passe.');
+    /* urc 1: attempt failed; urc 4: attempt failed and the previous network was restored */
+    if(target&&key(s)!==base&&(s.urc===1||(s.urc===4&&s.ssid!==target)))return fail('Connexion à « '+target+' » impossible. Vérifiez le mot de passe.');
     next();
   }).catch(next);
   function next(){

@@ -2,7 +2,7 @@
 # Build Lucaudio firmware variants inside the ESP-IDF docker image.
 # Usage:
 #   cd to the LucaudioESP32 repo root (so git works inside the container), then:
-#   docker run --rm -v "${PWD}:/repo" -w /repo/Software/firmware sle118/squeezelite-esp32-idfv448:4.4.8 bash tools-lucaudio/build_variants.sh [8MB] [4MB]
+#   docker run --rm -v "${PWD}:/repo" -w /repo/Software/squeezelite-esp32 sle118/squeezelite-esp32-idfv448:4.4.8 bash tools-lucaudio/build_variants.sh [8MB] [4MB]
 git config --global --add safe.directory '*'
 variants="${*:-8MB 4MB}"
 rc=0

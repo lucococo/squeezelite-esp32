@@ -51,11 +51,13 @@ function get_control_option_value(obj) {
 
   return { opt, val };
 }
-function applyExpertMode(on) {
+function applyExpertMode(on, userToggled) {
   Cookies.set('expert-mode', on ? 'Y' : 'N');
-  Cookies.set('show-nvs', on ? 'Y' : 'N');
   $('body').toggleClass('expert', on);
   $('input#expert-mode').prop('checked', on);
+  // at page load with expert mode off, keep the individual NVS/Console choices
+  if (!on && !userToggled) return;
+  Cookies.set('show-nvs', on ? 'Y' : 'N');
   $('input#show-commands').prop('checked', on);
   LastCommandsState = on ? 1 : 0;
   $('a[href^="#tab-commands"]').toggle(on);
@@ -1152,7 +1154,7 @@ $(document).ready(function () {
   // Lucaudio: one 'Expert mode' switch drives the Hardware, NVS Editor and Console tabs
   applyExpertMode(isEnabled(Cookies.get('expert-mode')));
   $('input#expert-mode').on('change', function () {
-    applyExpertMode(this.checked);
+    applyExpertMode(this.checked, true);
   });
   $('#load-nvs').on('click', function () {
     $('#nvsfilename').trigger('click');
